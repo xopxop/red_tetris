@@ -1,90 +1,91 @@
 import * as style from './room-browser-card.component.css';
 import { useState, useEffect } from 'react';
 import { UserIcon, ArrowIcon } from '../../ui/icon.component.js';
-import { useSocket } from '../../useSocket.js';
+import { Button } from '../../ui/button.component.js';
+import { useRoomManagement } from '../../useSocket.js';
 
-function RoomBrowserCard() {
+function HeaderRow({ roomCount }) {
+  return (
+    <div className={style["header-row-container"]}>
+      <div>
+        <span>OPEN LOBBIES</span>
+        <small>LIVE NOW</small>
+      </div>
+      <i>
+        <span />{roomCount} ROOMS FOUND
+      </i>
+    </div>
+  );
+}
+
+function RoomList({ rooms, onRoomSelected }) {
+  return (
+    <div className={style["room-list-container"]}>
+      {rooms.map((room, index) => (
+        <div
+          className={style["room-row"]}
+          key={index}
+        >
+          <span className={style["room-signal"]}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={style["room-detail"]}>
+            <strong>{room.name}</strong>
+            <small>{room.code}</small>
+          </span>
+          <span className={style["room-count"]}>
+            <UserIcon size={14} />
+            {room.players} / 6
+          </span>
+          <span className={style["room-ping"]}>{room.ping} MS</span>
+          <Button onClick={onRoomSelected(index)}>
+            JOIN
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function RoomBrowserCard({ onJoinRoom }) {
   const [roomCode, setRoomCode] = useState("")
-  const [ publicRooms, setPublicRooms ] = useState([]);
+  const [rooms, setRooms] = useState([]);
   
-  const { socket } = useSocket();
+  const { getRoomList } = useRoomManagement();
 
   useEffect(() => {
-    const handleRoomAdd = (newRoom) => setPublicRooms(prev => [...prev, newRoom]);
-    socket.emit("rooms:read", (r) => {
-      setPublicRooms(r.data);
+    const handleRoomAdd = (newRoom) => setRooms(prev => [...prev, newRoom]);
+    getRoomList((res) => {
+      if (res.status === 'success') {
+        setRooms(res.data)
+      } else {
+        console.err("Failed to fetch room list:", res.message);
+      }
     });
 
-    socket.on("rooms:add", handleRoomAdd);
+    // socket.on("rooms:add", handleRoomAdd);
 
     return () => {
-      socket.off("rooms:add", handleRoomAdd);
+      // socket.off("rooms:add", handleRoomAdd);
     };
   }, []);
-  const joinRoom = (e) => {
-    e.preventDefault()
-    /*
-    if (roomCode.trim())
-      onChoose({
-        code: roomCode.trim().toUpperCase(),
-        isHost: false,
-        maxPlayers: 4,
-        privateRoom: true,
-      })
-    */
+
+  const handleRoomSelectionClicked = (index) => {
+    const data = rooms[index];
+    console.log(data);
+  }
+
+  const handleJoiningRoomByCode = (e) => {
+    e.preventDefault();
   }
 
   return (
-    <section className={`${style["room-browser"]} ${style["panel"]}}`} >
-      <div className={style["room-browser-head"]}>
-        <div>
-          <span>OPEN LOBBIES</span>
-          <small>LIVE NOW</small>
-        </div>
-        <i>
-          <span />3 ROOMS FOUND
-        </i>
-      </div>
-      <div className={style["room-list"]}>
-        {publicRooms.map((room) => (
-          <button
-            className={style["room-row"]}
-            key={room.code}
-            onClick={() =>
-              onChoose({
-                code: room.code,
-                isHost: false,
-                maxPlayers: 6,
-                privateRoom: false,
-              })
-            }
-          >
-            <span className={style["room-signal"]}>
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className={style["room-detail"]}>
-              <strong>{room.name}</strong>
-              <small>{room.code}</small>
-            </span>
-            <span
-              className={`${style["mode-label"]} ${
-                () => room.level === "RANK" ? `${style["ranked"]}` : ""
-              }`}
-            >
-              {room.level}
-            </span>
-            <span className={style["room-count"]}>
-              <UserIcon size={14} />
-              {room.players} / 6
-            </span>
-            <span className={style["room-ping"]}>{room.ping} MS</span>
-            <ArrowIcon size={16} />
-          </button>
-        ))}
-      </div>
-      <form className={style["code-entry"]} onSubmit={joinRoom}>
+    <section className={`${style["card-container"]}`} >
+      <HeaderRow roomCount={rooms.length} />
+      <RoomList rooms={rooms} onRoomSelected={handleRoomSelectionClicked} />
+      <form className={style["code-entry"]} onSubmit={handleJoiningRoomByCode}>
         <label htmlFor="room-code">HAVE AN INVITE CODE?</label>
         <div>
           <input

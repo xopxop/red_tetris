@@ -1,14 +1,10 @@
-.room-browser {
-  min-width: 0;
-}
-
-.panel {
+.card-container {
   background: #0e131d;
   border: 1px solid #283142;
+  cursor: default;
 }
 
-
-.room-browser-head {
+.header-row-container {
   min-height: 54px;
   padding: 0 18px;
   display: flex;
@@ -17,25 +13,25 @@
   border-bottom: 1px solid #263041;
 }
 
-.room-browser-head > div {
+.header-row-container > div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.room-browser-head > div span {
+.header-row-container > div span {
   font: 500 10px 'DM Mono';
   letter-spacing: .14em;
 }
 
-.room-browser-head small {
+.header-row-container small {
   color: #081014;
   background: var(--cyan);
   padding: 3px 6px;
   font: 700 7px 'DM Mono';
 }
 
-.room-browser-head > i {
+.header-row-container > i {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -44,7 +40,7 @@
   letter-spacing: .08em;
 }
 
-.room-browser-head > i span {
+.header-row-container > i span {
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -52,7 +48,7 @@
   box-shadow: 0 0 8px var(--lime);
 }
 
-.room-list {
+.room-list-container {
   padding: 7px 10px;
 }
 
@@ -65,7 +61,7 @@
   background: transparent;
   color: #e9edf2;
   display: grid;
-  grid-template-columns: 28px minmax(130px,1fr) 70px 58px 49px 20px;
+  grid-template-columns: 30px minmax(130px,1fr) 60px 50px 90px;
   gap: 10px;
   align-items: center;
   text-align: left;
@@ -130,20 +126,6 @@
   color: #596477;
   font: 8px 'DM Mono';
   letter-spacing: .08em;
-}
-
-.mode-label {
-  width: max-content;
-  color: #9ba4b4;
-  border: 1px solid #3a4354;
-  padding: 4px 6px;
-  font: 7px 'DM Mono';
-  letter-spacing: .08em;
-}
-
-.mode-label.ranked {
-  color: #ffb020;
-  border-color: rgba(255,176,32,.35);
 }
 
 .room-count {

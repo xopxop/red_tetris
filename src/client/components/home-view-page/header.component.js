@@ -1,5 +1,5 @@
 import * as style from './header.component.css';
-import Logo from '../../ui/logo.component.js';
+import Logo from '../ui/logo.component.js';
 
 function HeaderNav() {
   return (

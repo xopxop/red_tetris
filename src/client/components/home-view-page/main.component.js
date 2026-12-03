@@ -1,19 +1,20 @@
 import * as style from './main.component.css';
 import { useState } from 'react';
-import { useSocket } from '../../useSocket';
-import { UserIcon, ArrowIcon } from '../../ui/icon.component.js'
+import { useUserManagement } from '../useSocket.js';
+import { UserIcon, ArrowIcon } from '../ui/icon.component.js'
 
-function Main({ onJoin }) {
-  const { socket } = useSocket();
+function Main({ onUsernameCreate }) {
+  const { createUser } = useUserManagement();
   const [ username, setUsername] = useState("");
 
   const submit = (e) => {
     e.preventDefault();
-    socket.emit('user:create', username, (response) => {
-      if (response.status === 'success') {
-        onJoin(username);
+    createUser(username, (r) => {
+      if (r.status === 'success') {
+        onUsernameCreate(username);
       } else {
-        console.log("Failed to create user:", response.message)
+        alert(r.message);
+        console.log("Failed to create :", r.message)
       }
     });
   }

@@ -38,30 +38,33 @@ const useSocket = () => {
   return context;
 }
 
-const useGameManament = () => {
-  const { socket, connected } = useSocket();
+const useUserManagement = () => {
+  const { socket } = useSocket();
+  const createEvent = "user:create";
+  const deleteEvent = "user:delete";
 
-  const createRoom = useCallback(() => {
-    socket.emit('create-room');
+  const createUser = useCallback((username, cb) =>  {
+    socket.emit(createEvent, username, cb)
   }, [socket]);
+  const deleteUser = useCallback(cb => socket.emit(deleteEvent, cb), [socket]);
 
-  const joinRoom = useCallback(() => {
-    socket.emit('join-room');
-  }, [socket]);
-
-  const exitRoom = useCallback(() => {
-    socket.emit('exit-room');
-  }, [socket]);
-
-  const getRoomList = useCallback(() => {
-    socket.emit('get-room-list')
-  }, [socket]);
-
-  return {
-    createRoom,
-    joinRoom,
-    getRoomList,
-  };
+  return { createUser, deleteUser };
 }
 
-export { SocketProvider, useSocket };
+const useRoomManagement = () => {
+  const { socket } = useSocket();
+  const createEvent = "room:create";
+  const joinEvent = "room:join";
+  const guestReadyEvent = "room:guest:ready";
+  const hostStartGameEvent = "room:host:startGame";
+  const getRoomListEvent = "rooms:read";
+
+  const createRoom = useCallback(cb => socket.emit(createEvent, cb), [socket]);
+  const joinRoom = useCallback(cb => socket.emit(joinEvent, cb), [socket]);
+  const guestReady = useCallback(cb => socket.emit(guestReadyEvent, cb), [socket]);
+  const hostStartGame = useCallback(cb => socket.emit(hostStartGameEvent, cb), [socket]);
+  const getRoomList = useCallback(cb => socket.emit(getRoomListEvent, cb), [socket]);
+  return { createRoom, joinRoom, guestReady, hostStartGame, getRoomList };
+};
+
+export { SocketProvider, useSocket, useUserManagement, useRoomManagement };

@@ -1,0 +1,91 @@
+.container {
+  background: #0e131d;
+  border: 1px solid #283142;
+}
+
+.title {
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #242c3b;
+}
+
+.title span {
+  font: 500 10px 'DM Mono';
+  letter-spacing: .14em;
+}
+
+.title small {
+  font: 9px 'DM Mono';
+  color: #606a7d;
+}
+
+.list {
+  padding: 10px;
+}
+
+.row {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #202736;
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.row.empty {
+  opacity: .45;
+}
+
+.row.empty .avatar {
+  --avatar: #697184 !important;
+  border-style:dashed;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 13px;
+}
+
+.name strong {
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+
+.name span {
+  font: 8px 'DM Mono';
+  color: #697386;
+  letter-spacing: .08em;
+}
+
+.tag {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lime);
+  font: 500 9px 'DM Mono';
+  letter-spacing: .08em;
+}
+
+.tag.host {
+  color: #8b94a6;
+  border: 1px solid #353e50;
+  padding: 5px 8px;
+}
+
+.note {
+  border-top: 1px solid #242c3b;
+  color: #596274;
+  font: 8px 'DM Mono';
+  text-align: center;
+  margin: 0;
+  padding: 14px;
+}

@@ -1,15 +1,23 @@
 import * as style from './home-view-page.component.css';
-import Header from './components/header.component.js';
-import Footer from './components/footer.component.js';
-import Main from './components/main.component.js';
+import Header from './header.component.js';
+import Footer from './footer.component.js';
+import Main from './main.component.js';
+import { useStore } from '../useStore.js';
 
-function HomeViewPage({ onUserCreate }) {
+function HomeViewPage({ onNextPage }) {
+  const { setUsername } = useStore();
+
+  const onUserCreate = (username) => {
+    setUsername(username);
+    onNextPage();
+  }
+
   return (
     <div className={style["page"]}>
       <div className={`${style["ambient"]} ${style["ambient-one"]}`} />
       <div className={`${style["ambient"]} ${style["ambient-two"]}`} />
       <Header />
-      <Main onJoin={onUserCreate} />
+      <Main onUsernameCreate={onUserCreate} />
       <Footer />
     </div>
   );

@@ -1,5 +1,6 @@
 import HomeViewPage from './home-view-page/home-view-page.component.js';
 import ArenaViewPage from './arena-view-page/arena-view-page.component.js';
+import LobbyViewPage from './lobby-view-page/lobby-view-page.component.js';
 import BattleView from './battle-view/battle-view'
 import { useEffect, useState } from 'react'
 import { useSocket } from './useSocket'
@@ -63,13 +64,18 @@ const TestComponent = () => {
 // ViewPage: "home", "arena", "lobby", "battle"
 const App = () => {
   const { socket } = useSocket();
-  const [ username, setUsername ] = useState(null);
-  const [ room, setRoom ] = useState(null);
   const [ viewPage, setViewPage ] = useState("home")
 
   useEffect(() => {
     socket.connect();
   }, [])
+
+
+  return (
+    <ArenaViewPage />
+  );
+
+  // return (<LobbyViewPage />);
 
   switch (viewPage) {
     case "battle":
@@ -83,35 +89,16 @@ const App = () => {
     case "arena":
       return (
         <ArenaViewPage
-          username={username}
-          onJoinRoom={(room) => {
-            setRoom(room);
-            setViewPage("lobby");
-          }}
+          onNextPage={() => setViewPage("lobby")}
+          onPreviousPage={() => setViewPage("home")}
         />
       );
     case "home":
       return (
         <HomeViewPage
-          onUserCreate={(name) => {
-            setUsername(name);
-            setViewPage("arena");
-          }}
+          onNextPage={() => setViewPage("arena")}
         />
       )
-  }
-
-
-
-  if (username && room) {
-    return (<div>Lobby view</div>)
-  }
-  if (username && !room) {
-    return (<ArenaViewPage username={username} onJoinRoom={(room) => setRoom(room)}/>)
-  } else {
-    return (
-        (<HomeViewPage onUserCreate={(name) => setUsername(name)} />)
-    )
   }
 }
 

@@ -17,7 +17,7 @@ function Main({ onJoinRoom }) {
         </p>
       </div>
       <div className={style["room-choice-grid"]}>
-        <RoomBrowserCard />
+        <RoomBrowserCard onJoinRoom={onJoinRoom} />
         <CreateRoomCard
           onCreate={onJoinRoom}
         />

@@ -1,0 +1,90 @@
+.lobby-actions {
+  margin-top: 18px;
+  border: 1px solid #293142;
+  background: #10151f;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.lobby-actions > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.ready-light {
+  width: 10px;
+  height: 10px;
+  background: #505869;
+  transform: rotate(45deg);
+}
+
+.ready-light.active {
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+}
+
+.lobby-actions p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  gap: 4px;
+}
+
+.lobby-actions p strong {
+  font: 500 10px 'DM Mono';
+  letter-spacing: .09em;
+}
+
+.lobby-actions p small {
+  font-size: 10px;
+  color: #697284;
+}
+
+.lobby-actions button {
+  min-width: 170px;
+  padding: 0 22px;
+}
+
+.primary-button,.secondary-button,.launch-button {
+  height: 50px;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  transition: .2s;
+}
+
+.primary-button {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #ff5a70;
+  box-shadow: 0 0 26px rgba(255,51,79,.22);
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled,.launch-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: #293140;
+  color: #d9dee5;
+}
+
+.launch-button {
+  background: var(--cyan);
+  color: #071015;
+}
+
