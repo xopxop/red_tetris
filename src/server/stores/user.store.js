@@ -1,9 +1,9 @@
 // User DTO
-// userId: GUID
+// id: GUID
 // username: string
 //
 // key: value
-// userId: userDTO
+// id: userDTO
 
 class UserStore {
   constructor() {
@@ -18,11 +18,9 @@ class UserStore {
     return this.usersMap.get(key) || null;
   }
 
-  save(user) {
-    const key = user.userId;
-    const value = user;
-    this.usersMap.set(key, value)
-    return key;
+  save(dto) {
+    const key = dto.id;
+    this.usersMap.set(key, dto);
   }
 
   deleteById(key) {

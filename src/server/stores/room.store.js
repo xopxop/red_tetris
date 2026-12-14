@@ -22,8 +22,8 @@ class RoomStore {
     return Array.from(this.roomsMap.values());
   }
 
-  getById(id) {
-    return this.roomsMap.get(id) || null;
+  getById(key) {
+    return this.roomsMap.get(key) || null;
   }
 
   save(dto) {
@@ -31,13 +31,13 @@ class RoomStore {
     this.roomsMap.set(key, dto);
   }
 
-  updateById(id, cb) {
-    const dto = this.getById(id);
+  updateById(key, cb) {
+    const dto = this.getById(key);
     cb(dto);
   }
 
-  deleteById(id) {
-    return this.roomsMap.delete(id);
+  deleteById(key) {
+    return this.roomsMap.delete(key);
   }
 }
 
