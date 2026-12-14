@@ -5,7 +5,8 @@
   "license": "MIT",
   "scripts": {
     "client-dev": "webpack serve --mode development",
-    "srv-dev": "nodemon src/server/main.js"
+    "srv-dev": "nodemon src/server/main.js",
+    "test-server": "mocha 'src/server/**/*.spec.js'"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
@@ -20,6 +21,8 @@
     "webpack-dev-server": "^6.0.0"
   },
   "dependencies": {
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.5",

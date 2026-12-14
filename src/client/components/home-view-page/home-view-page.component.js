@@ -5,10 +5,10 @@ import Main from './main.component.js';
 import { useStore } from '../useStore.js';
 
 function HomeViewPage({ onNextPage }) {
-  const { setUsername } = useStore();
+  const { setUser } = useStore();
 
-  const onUserCreate = (username) => {
-    setUsername(username);
+  const onUserCreate = (username, userId) => {
+    setUser({ username, userId });
     onNextPage();
   }
 
@@ -17,7 +17,7 @@ function HomeViewPage({ onNextPage }) {
       <div className={`${style["ambient"]} ${style["ambient-one"]}`} />
       <div className={`${style["ambient"]} ${style["ambient-two"]}`} />
       <Header />
-      <Main onUsernameCreate={onUserCreate} />
+      <Main onUserCreate={onUserCreate} />
       <Footer />
     </div>
   );

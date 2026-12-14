@@ -22,10 +22,7 @@ function RoomList({ rooms, onRoomSelected }) {
   return (
     <div className={style["room-list-container"]}>
       {rooms.map((room, index) => (
-        <div
-          className={style["room-row"]}
-          key={index}
-        >
+        <div className={style["room-row"]} key={index}>
           <span className={style["room-signal"]}>
             <i />
             <i />
@@ -37,10 +34,10 @@ function RoomList({ rooms, onRoomSelected }) {
           </span>
           <span className={style["room-count"]}>
             <UserIcon size={14} />
-            {room.players} / 6
+            {room.players.length} / {room.maxPlayers}
           </span>
           <span className={style["room-ping"]}>{room.ping} MS</span>
-          <Button onClick={onRoomSelected(index)}>
+          <Button onClick={() => onRoomSelected(index)}>
             JOIN
           </Button>
         </div>

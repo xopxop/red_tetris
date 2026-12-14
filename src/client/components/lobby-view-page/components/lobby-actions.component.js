@@ -1,6 +1,7 @@
 import * as style from './lobby-actions.component.css';
 import { CheckIcon, PlayIcon } from '../../ui/icon.component.js';
 import useSocket from '../../useSocket.js';
+import { useState } from 'react';
 
 function GuestActionButton() {
   const [ready, setReady] = useState(false);
@@ -49,15 +50,7 @@ function LobbyActions({ isHost, canStart }) {
       >
         {ready ? "CANCEL READY" : "READY UP"} <CheckIcon />
       </button>
-      {(isHost && canStart) && (
-        <button
-          className={style["launch-button"]}
-          onClick={onBattle}
-          disabled={!ready}
-        >
-          <PlayIcon /> START BATTLE
-        </button>
-      )}
+      {isHost && <HostActionButton allPlayersReady={canStart} />}
     </div>
   );
 }

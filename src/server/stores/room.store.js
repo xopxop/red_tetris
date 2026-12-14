@@ -1,47 +1,24 @@
 // Room DTO
-// roomId: GUID
-// code: room code (public room doesnt have room code)
-// name: User name input (will do)
-// players: number of players
+// id: GUID
+// code: str | null (public room doesnt have room code)
+// name: str
+// isPublic: boolean
+// maxPlayers: number
+// players: array[player]
+//// username: str
+//// userId: str
+//// isReady: boolean
+//// isHost: boolean
+//
+// key: value
+// id: roomDTO
 
 class RoomStore {
   constructor() {
-    this.roomsMap = new Map([
-      [
-        'id-01',
-        {
-          code: "VOID-2F8A",
-          name: "Neon Dropzone",
-          players: 3,
-          level: "CASUAL",
-          ping: 24
-        }
-      ],
-      [
-        'id-02',
-        {
-          code: "BLOCK-7Q2M",
-          name: "Stack District",
-          players: 2,
-          level: "RANKED",
-          ping: 41
-        }
-      ],
-      [
-        'id-03',
-        {
-          code: "TETRA-4K9X",
-          name: "Midnight Circuit",
-          players: 5,
-          level: "CASUAL",
-          ping: 58
-        }
-      ]
-    ])
+    this.roomsMap = new Map()
   }
 
   getAll() {
-    console.log("RoomStore::GetAll")
     return Array.from(this.roomsMap.values());
   }
 
@@ -50,8 +27,13 @@ class RoomStore {
   }
 
   save(dto) {
-    this.roomsMap.set(dto.id, dto);
-    console.log("RoomStore:save");
+    const key = dto.id;
+    this.roomsMap.set(key, dto);
+  }
+
+  updateById(id, cb) {
+    const dto = this.getById(id);
+    cb(dto);
   }
 
   deleteById(id) {

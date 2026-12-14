@@ -10,51 +10,8 @@ import LobbyActions from './components/lobby-actions.component.js';
 // maxPlayers: max players in the room
 // players: []
 
-const roomTest = {
-  id: "test-id",
-  code: "RED-9X7K",
-  maxPlayers: 4,
-  players: [
-    { name: "dthan", host: true },
-    { name: "NOVA_77", host: false },
-    { name: "PIXELPUNK", host: false }
-  ],
-}
-
-function Main() {
-  const onBattle = () => {}
-  const username = "dthan";
-  const room = {
-    code: "RED-9X7K",
-    isHost: true,
-    maxPlayers: 4,
-    privateRoom: false,
-  }
-
+function Main({ room, isThisUserHost }) {
   const [copied, setCopied] = useState(false)
-  const players = [
-    {
-      name: username,
-      tag: room.isHost ? "HOST" : ready ? "READY" : "",
-      color: "#ff334f",
-      ready: false,
-    },
-    {
-      name: "NOVA_77",
-      tag: room.isHost ? "READY" : "HOST",
-      color: "#00e5ff",
-      ready: true,
-    },
-    { name: "PIXELPUNK", tag: "READY", color: "#ff4f8b", ready: true },
-    {
-      name: "Waiting for player...",
-      tag: "",
-      color: "#4b5267",
-      ready: false,
-      empty: true,
-    },
-  ]
-
   const copyRoom = async () => {
     try {
       await navigator.clipboard.writeText(room.code)
@@ -78,17 +35,19 @@ function Main() {
           <h2>BATTLE LOBBY</h2>
           <p>Get ready. The match starts when everyone is locked in.</p>
         </div>
-        <div className={style["room-code"]}>
-          <span>ROOM CODE</span>
-          <button onClick={copyRoom}>
-            {room.code}
-            {copied ? (<CheckIcon/>) : (<CopyIcon/>) }
-          </button>
-        </div>
+
+        {room.privateRoom && (
+          <div className={style["room-code"]}>
+            <span>ROOM CODE</span>
+            <button onClick={copyRoom}>
+              {room.code}
+              {copied ? (<CheckIcon/>) : (<CopyIcon/>) }
+            </button>
+          </div>
+        )}
       </div>
-    
-      <LobbyPanel players={roomTest.players} maxPlayers={room.maxPlayers} />
-    {/* <LobbyActions players={players} /> */}
+      <LobbyPanel players={room.players} maxPlayers={room.maxPlayers} />
+      <LobbyActions isHost={isThisUserHost} />
     
     </div>
   );

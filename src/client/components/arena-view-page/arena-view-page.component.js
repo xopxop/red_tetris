@@ -4,20 +4,20 @@ import Main from './main.component.js';
 import { useStore } from '../useStore.js';
 
 function ArenaViewPage({ onNextPage, onPreviousPage }) {
-  const { username, setUsername, setRoom } = useStore();
+  const { user, setUser, setRoom } = useStore();
   const onJoinRoom = (room) => {
     setRoom(room);
     onNextPage();
   }
 
   const onLogOut = () => {
-    setUsername(null);
+    setUser(null);
     onPreviousPage();
   }
 
   return (
     <div className={style["container"]}>
-      <Header username={username} onLogOut={onLogOut} />
+      <Header username={user.username} onLogOut={onLogOut} />
       <Main onJoinRoom={onJoinRoom}/>
     </div>
   );

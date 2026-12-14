@@ -1,7 +1,11 @@
 import * as style from './lobby-view-page.component.css';
 import Main from './main.component.js';
+import { useStore } from '../useStore.js';
 
 function LobbyViewPage() {
+  const { room } = useStore();
+  const isThisUserHost = true;
+
   return (
     <div className={style["container"]}>
       {/*
@@ -17,7 +21,7 @@ function LobbyViewPage() {
         </div>
       </header>
       */}
-      <Main />
+      <Main room={room} isThisUserHost={isThisUserHost}/>
     </div>
   )
 }

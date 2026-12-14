@@ -1,5 +1,6 @@
 import * as style from './create-room-card.component.css';
 import { useSocket } from '../../useSocket.js';
+import { useStore } from '../../useStore.js';
 import { useState } from 'react';
 import { Button } from '../../ui/button.component.js';
 import { SlideToggle } from '../../ui/slide-toggle.component.js';
@@ -8,11 +9,12 @@ import { ArrowIcon } from '../../ui/icon.component.js';
 
 function CreateRoomCard({ onCreate }) {
   const { socket } = useSocket();
+  const { user } = useStore();
   const [maxPlayers, setMaxPlayers] = useState(4)
   const [privateRoom, setPrivateRoom] = useState(false)
 
   const handleCreateLobby = () => {
-    socket.emit("room:create", { players: maxPlayers, privateRoom }, (res) => {
+    socket.emit("room:create", { players: maxPlayers, privateRoom, hostId: user.userId }, (res) => {
       if (res.status === 'success') {
         onCreate(res.data);
       } else {

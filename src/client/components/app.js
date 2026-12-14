@@ -71,9 +71,7 @@ const App = () => {
   }, [])
 
 
-  return (
-    <ArenaViewPage />
-  );
+  //return (<LobbyViewPage />);
 
   // return (<LobbyViewPage />);
 

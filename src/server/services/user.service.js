@@ -1,3 +1,5 @@
+import { generateUUID } from '../helpers/id.js';
+
 class UserService {
   constructor(userStore) {
     this.userStore = userStore;
@@ -7,8 +9,9 @@ class UserService {
     return this.userStore.getAll();
   }
 
-  createUser(username, socketId) {
-    const user = { username, socketId };
+  createUser(username) {
+    const userId = generateUUID();
+    const user = { username, userId };
 
     return this.userStore.save(user);
   }

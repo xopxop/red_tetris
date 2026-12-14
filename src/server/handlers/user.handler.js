@@ -1,35 +1,49 @@
 function userHandler(io, client, userService) {
 
-  const getUsers = (callback) => {
-    console.log("getUsers fnc called");
-    const users = userService.getAllUsers();
-
-    callback({ status: 'success', data: users })
-  }
-
-  const getUser = (callback) => {
-    console.log("getUser fnc called");
-    callback({ status: 'success' })
-  }
-
-  const createUser = (username, callback) => {
-    console.log("createUser fnc called");
-
+  const getUsers = (cb) => {
     try {
-      const newUser = userService.createUser(username, client.id);
-      console.log(newUser);
-
-      callback({ status: 'success', data: newUser });
-      console.log("SUCCESS");
+      const users = userService.getAllUsers();
+      cb({ status: 'success', data: users });
     } catch (e) {
       console.error(e);
-      callback({ status: 'error', message: e.message });
+      cb({ status: 'error', message: e.message });
     }
   }
 
-  client.on("users:read", getUsers);
-  client.on("user:read", getUser);
-  client.on("user:create", createUser);
+  const getUser = (userId, cb) => {
+    console.log("getUser fnc called");
+    try {
+      const user = userService.getUser(userId);
+      cb({ status: 'success', data: user });
+    } catch (e) {
+      console.error(e);
+      cb({ status: 'error', message: e.message });
+    }
+  }
+
+  const createUser = (username, cb) => {
+    try {
+      const userId = userService.createUser(username);
+      cb({ status: 'success', data: userId });
+    } catch (e) {
+      console.error(e);
+      cb({ status: 'error', message: e.message });
+    }
+  }
+
+  const deleteUser = (userId, cb) => {
+    try {
+      userService.deleteUser(userId);
+      cb({ status: 'success' });
+    } catch (e) {
+      cb({ status: 'error', message: e.message });
+    }
+  }
+
+  client.on("user:getUsers", getUsers);
+  client.on("user:getUser", getUser);
+  client.on("user:createUser", createUser);
+  client.on("user:deleteUser", deleteUser);
 }
 
 export default userHandler;

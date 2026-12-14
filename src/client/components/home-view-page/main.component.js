@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useUserManagement } from '../useSocket.js';
 import { UserIcon, ArrowIcon } from '../ui/icon.component.js'
 
-function Main({ onUsernameCreate }) {
+function Main({ onUserCreate }) {
   const { createUser } = useUserManagement();
   const [ username, setUsername] = useState("");
 
@@ -11,7 +11,7 @@ function Main({ onUsernameCreate }) {
     e.preventDefault();
     createUser(username, (r) => {
       if (r.status === 'success') {
-        onUsernameCreate(username);
+        onUserCreate(username, r.data);
       } else {
         alert(r.message);
         console.log("Failed to create :", r.message)
