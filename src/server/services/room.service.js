@@ -23,6 +23,7 @@ class RoomService {
   }
 
   createRoom(data) {
+    // need validate data
     const dto = {
       id: generateUUID(),
       name: data.roomName,
