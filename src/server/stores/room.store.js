@@ -31,7 +31,7 @@ class RoomStore {
     this.roomsMap.set(key, dto);
   }
 
-  updateById(key, cb) {
+  updateByIdWithUpdater(key, cb) {
     const dto = this.getById(key);
     cb(dto);
   }
