@@ -1,5 +1,5 @@
 function userHandler(io, client, userService) {
-
+  // not used for now
   const getUsers = (cb) => {
     try {
       const users = userService.getAllUsers();
@@ -10,6 +10,7 @@ function userHandler(io, client, userService) {
     }
   }
 
+  // not used for now
   const getUser = (userId, cb) => {
     console.log("getUser fnc called");
     try {
@@ -36,6 +37,7 @@ function userHandler(io, client, userService) {
       userService.deleteUser(userId);
       cb({ status: 'success' });
     } catch (e) {
+      console.error(e);
       cb({ status: 'error', message: e.message });
     }
   }
