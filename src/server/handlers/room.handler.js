@@ -1,25 +1,15 @@
-function ArenaBroadcaster(io) {
-  const update = (data) => {
-    io.emit("arena:update", data);
+import { LobbyEvent, ArenaEvent } from './event.enum.js';
+
+class Boardcaster {
+  contructor(serverSocket) {}
+
+  arena(event, data) {
+    serverSocket.emit(event, data);
   }
 
-  return { update };
-}
-
-function LobbyBroadcaster(io) {
-  const readyChanged = (roomId, userId, readyState) => {
-    io.to(roomId).emit("lobby:readyChanged", { userId, readyState });
-  };
-
-  const playerLeft = (roomId, userId) => {
-    io.to(roomId).emit("lobby:playerLeft", userId);
-  };
-
-  const update = (roomId, data) => {
-    io.to(roomId).emit("lobby:update", data);
+  lobby(roomId, event, data) {
+    serverSocket.to(roomId).emit(event, data);
   }
-
-  return { update };
 }
 
 
@@ -38,8 +28,7 @@ function roomHandler(io, client, roomService, broadcaster) {
     try {
       const room = roomService.createRoom(data);
       callback({ status: 'success', data: room });
-      const simplifiedRoom = {...room, players: 0};
-      broadcaster.arenaview.update(simplifiedRoom, 1);
+      broadcaster.arena(ArenaEvent.RoomAdd, {...room, players: 0});
     } catch (e) {
       console.error(e);
       callback({ status: 'error', message: e.message });
@@ -50,9 +39,10 @@ function roomHandler(io, client, roomService, broadcaster) {
     try {
       const updatedRoom = roomService.joinRoom(roomId, user);
       cb({ status: 'success', data: updatedRoom });
-      broadcaster.lobbyview.update(updatedRoom);
-      const simplifiedRoom = {...updatedRoom, players: updatedRoom.players.length};
-      broadcaster.arenaview.update(simplifiedRoom, 0);
+      // return the user instead
+      const newPlayer = {};
+      broadcaster.lobby(roomId, LobbyEvent.PlayerJoin, newPlayer);
+      broadcaster.arena(Arena.Update, { room });
     } catch (e) {
       console.error(e);
       cb({ status: 'error', message: e.message });
@@ -83,7 +73,7 @@ function roomHandler(io, client, roomService, broadcaster) {
   client.on("arena:createRoom", createRoom);
   client.on("arena:joinRoom", joinRoom);
   client.on("lobby:leaveRoom", leaveRoom);
-  client.on("lobby:ready");
+  client.on("lobby:ready", setReady);
 }
 
 // user get room list
